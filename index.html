@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var isDark;
+        try {
+          var stored = localStorage.getItem('darkMode');
+          isDark = stored !== null ? JSON.parse(stored) : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {
+          isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        if (isDark) document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      })();
+    </script>
+
+    <!-- SEO Meta Tags (Fallbacks) -->
+    <title>ProfitPilot – Real Profit Calculator for Resellers & Freelancers</title>
+    <meta name="description" content="Calculate true profit after eBay, Amazon, Etsy fees. Free multi-platform profit margin tool." />
+
+    <!-- Analytics Placeholder -->
+    <!--
+      Plausible or Google Analytics tracking code
+      <script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script>
+    -->
+    <script>
+      // Tracking ID Placeholder: VITE_ANALYTICS_ID
+      console.log('Analytics script placeholder loaded');
+    </script>
+
+    <!-- Google AdSense Placeholder -->
+    <!--
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx" crossorigin="anonymous"></script>
+    -->
+    <script>
+      /* AdSense code will be inserted here */
+      console.log('AdSense script placeholder loaded');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

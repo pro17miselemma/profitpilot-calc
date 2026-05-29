@@ -1,0 +1,168 @@
+import { useState } from 'react';
+import { FiGithub, FiTwitter, FiGlobe, FiSend, FiExternalLink } from 'react-icons/fi';
+import { trackEvent } from '../utils/analytics';
+import LegalModal from './LegalModal';
+
+const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [legalType, setLegalType] = useState(null);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    console.log(`[Mock API] Subscribing email: ${email.trim()}`);
+    trackEvent('newsletter_subscribe_attempt');
+
+    localStorage.setItem('subscribed_email', email.trim());
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  const openLegal = (type) => {
+    setLegalType(type);
+    trackEvent('legal_view', { type });
+  };
+
+  return (
+    <footer className="mt-20 pb-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 transition-colors">
+      <div className="container mx-auto px-4 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div className="col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-xl font-black text-slate-900 dark:text-white">
+              ProfitPilot <span className="text-blue-600">v2.1</span>
+            </p>
+            <p className="text-sm text-slate-500 mt-4 leading-relaxed">
+              The precision pricing toolkit for modern resellers, freelancers, and small business owners.
+            </p>
+            <div className="flex gap-4 mt-6">
+              <a href="#" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-600 transition-colors" aria-label="GitHub">
+                <FiGithub />
+              </a>
+              <a href="#" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-400 transition-colors" aria-label="Twitter">
+                <FiTwitter />
+              </a>
+              <a href="#" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-500 transition-colors" aria-label="Website">
+                <FiGlobe />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white mb-6">Resources</h4>
+            <ul className="space-y-4 text-sm text-slate-500">
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Fee Update Log (Jan 2026)</a></li>
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Reseller Strategy Guide</a></li>
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Platform Comparison Matrix</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white mb-6">Partner Tools</h4>
+            <ul className="space-y-4 text-sm text-slate-500">
+              <li>
+                <a
+                  href={import.meta.env.VITE_AFFILIATE_AMAZON || '#'}
+                  rel="sponsored nofollow"
+                  target="_blank"
+                  className="hover:text-blue-600 transition-colors flex items-center justify-between group"
+                  onClick={() => trackEvent('affiliate_click', { partner: 'Amazon' })}
+                >
+                  Source on Amazon <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={import.meta.env.VITE_AFFILIATE_EBAY || '#'}
+                  rel="sponsored nofollow"
+                  target="_blank"
+                  className="hover:text-blue-600 transition-colors flex items-center justify-between group"
+                  onClick={() => trackEvent('affiliate_click', { partner: 'eBay' })}
+                >
+                  Inventory via eBay <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={import.meta.env.VITE_AFFILIATE_SHIPSTATION || '#'}
+                  rel="sponsored nofollow"
+                  target="_blank"
+                  className="hover:text-blue-600 transition-colors flex items-center justify-between group"
+                  onClick={() => trackEvent('affiliate_click', { partner: 'ShipStation' })}
+                >
+                  Save on Shipping <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white mb-6">Stay Updated</h4>
+            {!subscribed ? (
+              <form onSubmit={handleSubscribe} className="space-y-3">
+                <p className="text-xs text-slate-500">Get weekly fee updates and pricing tips.</p>
+                <div className="relative">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="email@example.com"
+                    className="w-full h-10 px-4 pr-10 rounded-xl bg-slate-100 dark:bg-slate-800 border-none text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    required
+                  />
+                  <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-blue-600" aria-label="Subscribe">
+                    <FiSend />
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
+                <p className="text-xs font-bold text-emerald-600 text-center">You&apos;re on the list!</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-10 border-t border-slate-100 dark:border-slate-900">
+          <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
+            <p className="text-xs text-slate-400 text-center lg:text-left max-w-3xl leading-relaxed">
+              Fee data as of January 2026. Platform fees may change. Verify with official sources. This tool provides estimates, not financial advice.
+            </p>
+
+            <div className="flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-400">
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegal('terms');
+                }}
+                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                Terms of Service
+              </a>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegal('privacy');
+                }}
+                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                Privacy Policy
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-10 text-center text-[10px] font-medium text-slate-400 uppercase tracking-[0.2em]">
+            © 2026 ProfitPilot. Built for speed and accuracy.
+          </div>
+        </div>
+      </div>
+
+      <LegalModal type={legalType} onClose={() => setLegalType(null)} />
+    </footer>
+  );
+};
+
+export default Footer;
