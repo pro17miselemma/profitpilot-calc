@@ -25,11 +25,11 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
 
     const trimmed = email.trim();
     if (!trimmed) {
-      setError('Please enter your email address');
+      setError('Please enter your email');
       return;
     }
     if (!EMAIL_REGEX.test(trimmed)) {
-      setError('Please enter a valid email address');
+      setError('Please enter a valid email');
       return;
     }
 
@@ -68,7 +68,7 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
       setIsSuccess(true);
       trackEvent('pdf_download_success', { tab: activeTab });
     } catch (err) {
-      setError('Failed to generate PDF. Please try again.');
+      setError('Could not create PDF. Please try again.');
       console.error(err);
       trackEvent('pdf_download_error', { tab: activeTab });
     } finally {
@@ -105,7 +105,7 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
             <div className="space-y-6">
               <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
                 <p className="text-sm text-blue-700 dark:text-blue-300 leading-relaxed text-center">
-                  Enter your email to download a free PDF report with your current calculations.
+                  Enter your email to get a free PDF report of your calculations.
                 </p>
               </div>
 
@@ -137,7 +137,7 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
                   {isSubmitting ? (
                     <>
                       <FiLoader className="animate-spin text-xl" />
-                      Generating…
+                      Creating PDF…
                     </>
                   ) : (
                     <>
@@ -153,9 +153,9 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
               <div className="mx-auto mb-6 w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center">
                 <FiCheckCircle className="text-4xl text-emerald-600 dark:text-emerald-400" />
               </div>
-              <h4 className="text-2xl font-black text-slate-900 dark:text-white mb-2">All Set!</h4>
+              <h4 className="text-2xl font-black text-slate-900 dark:text-white mb-2">Done!</h4>
               <p className="text-slate-500 dark:text-slate-400 mb-8">
-                Your ProfitPilot report has been generated and downloaded.
+                Your report has been downloaded.
               </p>
               <button
                 type="button"

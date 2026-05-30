@@ -5,7 +5,7 @@ import { trackEvent } from '../utils/analytics';
 import { loadStoredJson } from '../utils/storage';
 import PremiumModal from './PremiumModal';
 
-const DEFAULT_VALUES = { productCost: 20, sellingPrice: 50, shippingCost: 5 };
+const DEFAULT_VALUES = { productCost: 0, sellingPrice: 0, shippingCost: 0 };
 
 const PlatformCompare = () => {
   const [values, setValues] = useState(() =>
@@ -57,6 +57,15 @@ const PlatformCompare = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Update Notification Banner */}
+      <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 flex items-start gap-3">
+        <FiInfo className="text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+        <div>
+          <h3 className="font-bold text-amber-900 dark:text-amber-100 text-sm">Page Under Update</h3>
+          <p className="text-amber-700 dark:text-amber-300 text-xs mt-1">This page is currently being edited and updated. Come back when it's ready!</p>
+        </div>
+      </div>
+
       <div className="flex justify-end">
         <button
           type="button"
@@ -76,7 +85,7 @@ const PlatformCompare = () => {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FiRepeat className="text-blue-600" />
-            Comparison Inputs
+            Enter Your Numbers
           </h2>
           <button
             onClick={resetDefaults}
@@ -136,9 +145,9 @@ const PlatformCompare = () => {
             <thead>
               <tr className="bg-slate-50 dark:bg-slate-800/50">
                 <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 sticky left-0 bg-slate-50 dark:bg-slate-800 z-10 border-r border-slate-200 dark:border-slate-700">Platform</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Fee Formula</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Fee Amt</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Net Profit</th>
+                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">How Fee Is Calculated</th>
+                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Fee Amount</th>
+                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Your Profit</th>
                 <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-center">Status</th>
               </tr>
             </thead>
@@ -180,7 +189,7 @@ const PlatformCompare = () => {
       {/* Affiliate Section */}
       <div>
         <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white mb-4">
-          Recommended tools for resellers
+          Helpful Tools for Your Business
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="card bg-slate-100/50 dark:bg-slate-800/50 border-none p-6">

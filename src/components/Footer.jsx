@@ -34,7 +34,7 @@ const Footer = () => {
               ProfitPilot <span className="text-blue-600">v2.1</span>
             </p>
             <p className="text-sm text-slate-500 mt-4 leading-relaxed">
-              The precision pricing toolkit for modern resellers, freelancers, and small business owners.
+              Simple pricing calculators for sellers, freelancers, and small businesses.
             </p>
             <div className="flex gap-4 mt-6">
               <a href="#" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-600 transition-colors" aria-label="GitHub">
@@ -52,9 +52,9 @@ const Footer = () => {
           <div>
             <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white mb-6">Resources</h4>
             <ul className="space-y-4 text-sm text-slate-500">
-              <li><a href="#" className="hover:text-blue-600 transition-colors">Fee Update Log (Jan 2026)</a></li>
-              <li><a href="#" className="hover:text-blue-600 transition-colors">Reseller Strategy Guide</a></li>
-              <li><a href="#" className="hover:text-blue-600 transition-colors">Platform Comparison Matrix</a></li>
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Latest Fee Updates</a></li>
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Selling Guide</a></li>
+              <li><a href="#" className="hover:text-blue-600 transition-colors">Platform Comparison</a></li>
             </ul>
           </div>
 
@@ -69,7 +69,7 @@ const Footer = () => {
                   className="hover:text-blue-600 transition-colors flex items-center justify-between group"
                   onClick={() => trackEvent('affiliate_click', { partner: 'Amazon' })}
                 >
-                  Source on Amazon <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Find Products on Amazon <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               </li>
               <li>
@@ -80,7 +80,7 @@ const Footer = () => {
                   className="hover:text-blue-600 transition-colors flex items-center justify-between group"
                   onClick={() => trackEvent('affiliate_click', { partner: 'eBay' })}
                 >
-                  Inventory via eBay <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Source Inventory on eBay <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               </li>
               <li>
@@ -91,7 +91,7 @@ const Footer = () => {
                   className="hover:text-blue-600 transition-colors flex items-center justify-between group"
                   onClick={() => trackEvent('affiliate_click', { partner: 'ShipStation' })}
                 >
-                  Save on Shipping <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Discounted Shipping Labels <FiExternalLink className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               </li>
             </ul>
@@ -101,7 +101,7 @@ const Footer = () => {
             <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white mb-6">Stay Updated</h4>
             {!subscribed ? (
               <form onSubmit={handleSubscribe} className="space-y-3">
-                <p className="text-xs text-slate-500">Get weekly fee updates and pricing tips.</p>
+                <p className="text-xs text-slate-500">Get pricing tips and fee updates.</p>
                 <div className="relative">
                   <input
                     type="email"
@@ -127,7 +127,7 @@ const Footer = () => {
         <div className="pt-10 border-t border-slate-100 dark:border-slate-900">
           <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
             <p className="text-xs text-slate-400 text-center lg:text-left max-w-3xl leading-relaxed">
-              Fee data as of January 2026. Platform fees may change. Verify with official sources. This tool provides estimates, not financial advice.
+              Fee data as of January 2026. Platform fees may change. Always check with the platform directly. This tool provides estimates only.
             </p>
 
             <div className="flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-400">

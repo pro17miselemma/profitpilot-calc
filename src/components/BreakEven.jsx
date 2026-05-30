@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
-import { FiTarget, FiRefreshCw, FiDownload } from 'react-icons/fi';
+import { FiTarget, FiRefreshCw, FiDownload, FiInfo } from 'react-icons/fi';
 import { trackEvent } from '../utils/analytics';
 import { loadStoredJson } from '../utils/storage';
 import PremiumModal from './PremiumModal';
@@ -7,10 +7,10 @@ import PremiumModal from './PremiumModal';
 const BreakEvenChart = lazy(() => import('./BreakEvenChart'));
 
 const DEFAULT_VALUES = {
-  fixedCosts: 1000,
-  variableCost: 15,
-  sellingPrice: 50,
-  maxUnits: 100,
+  fixedCosts: 0,
+  variableCost: 0,
+  sellingPrice: 0,
+  maxUnits: 0,
 };
 
 const BreakEven = () => {
@@ -97,7 +97,7 @@ const BreakEven = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <FiTarget className="text-orange-500" />
-              Analysis Inputs
+              Enter Your Numbers
             </h2>
             <button
               type="button"
@@ -111,7 +111,10 @@ const BreakEven = () => {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Total Fixed Costs</label>
+              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                Total Fixed Costs
+                <FiInfo className="text-xs cursor-help" title="Costs that stay the same regardless of how many items you sell (e.g., rent, insurance, software subscriptions)" />
+              </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
                 <input
@@ -128,7 +131,10 @@ const BreakEven = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Variable Cost / Unit</label>
+              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                Variable Cost / Unit
+                <FiInfo className="text-xs cursor-help" title="Costs that change with each item sold (e.g., materials, packaging, shipping per item)" />
+              </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
                 <input
@@ -144,7 +150,10 @@ const BreakEven = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Selling Price / Unit</label>
+              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                Selling Price / Unit
+                <FiInfo className="text-xs cursor-help" title="The price you charge customers for each item" />
+              </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
                 <input
@@ -160,7 +169,10 @@ const BreakEven = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Projection Range (Units)</label>
+              <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                Projection Range (Units)
+                <FiInfo className="text-xs cursor-help" title="How many units to project in the chart (1-10,000)" />
+              </label>
               <input
                 name="maxUnits"
                 type="number"
@@ -185,16 +197,19 @@ const BreakEven = () => {
                 {breakEvenQuantity > 0 ? `${breakEvenQuantity} Units` : 'N/A'}
               </h3>
               <p className={`text-xs mt-2 ${breakEvenQuantity > 0 ? 'text-orange-100' : 'text-slate-400'}`}>
-                {breakEvenQuantity > 0 ? `Required revenue: ${formatCurrency(breakEvenRevenue)}` : 'Adjust price or costs'}
+                {breakEvenQuantity > 0 ? `Sales needed to cover all costs: ${formatCurrency(breakEvenRevenue)}` : 'Adjust price or costs'}
               </p>
             </div>
 
             <div className="card">
-              <p className="text-slate-500 dark:text-slate-400 text-xs font-black uppercase tracking-widest">Unit Contribution</p>
+              <div className="flex items-center gap-1 mb-1">
+                <p className="text-slate-500 dark:text-slate-400 text-xs font-black uppercase tracking-widest">Profit Per Unit</p>
+                <FiInfo className="text-xs cursor-help text-slate-400" title="How much money you make from selling one item after variable costs" />
+              </div>
               <h3 className={`text-4xl font-black mt-1 ${contributionMargin > 0 ? 'text-emerald-500' : 'text-red-500'}`}>
                 {formatCurrency(contributionMargin)}
               </h3>
-              <p className="text-slate-400 text-xs mt-2 italic">Profit per unit sold</p>
+              <p className="text-slate-400 text-xs mt-2 italic">After variable costs</p>
             </div>
           </div>
 

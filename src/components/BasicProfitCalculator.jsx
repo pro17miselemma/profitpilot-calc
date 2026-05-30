@@ -4,7 +4,7 @@ import { trackEvent } from '../utils/analytics';
 import { loadStoredJson } from '../utils/storage';
 import PremiumModal from './PremiumModal';
 
-const DEFAULT_VALUES = { productCost: 20, sellingPrice: 50, shippingCost: 5 };
+const DEFAULT_VALUES = { productCost: 0, sellingPrice: 0, shippingCost: 0 };
 
 const BasicProfitCalculator = () => {
   const [values, setValues] = useState(() =>
@@ -38,8 +38,8 @@ const BasicProfitCalculator = () => {
   const profitMargin = sellingPrice > 0 ? (grossProfit / sellingPrice) * 100 : 0;
 
   // Markup calculated on product cost per QA requirement
-  const markup = productCost > 0 ? (grossProfit / productCost) * 100 : 0;
   const totalCost = productCost + shippingCost;
+  const markup = totalCost > 0 ? (grossProfit / totalCost) * 100 : 0;
 
   const formatCurrency = (val) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
@@ -75,7 +75,7 @@ const BasicProfitCalculator = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <FiDollarSign className="text-blue-600" />
-              Input Details
+              Enter Your Numbers
             </h2>
             <button
               onClick={resetDefaults}
@@ -156,18 +156,24 @@ const BasicProfitCalculator = () => {
             <h3 className="text-5xl font-black mt-2">
               {formatCurrency(grossProfit)}
             </h3>
-            <p className="text-white/60 text-xs mt-2 italic">Calculated instantly as you type</p>
+            <p className="text-white/60 text-xs mt-2 italic">Money left after costs</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="card">
-              <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase">Margin</p>
+              <div className="flex items-center gap-1 mb-1">
+                <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase">Margin</p>
+                <FiInfo className="text-xs cursor-help text-slate-400" title="Percentage of selling price that is profit" />
+              </div>
               <p className={`text-2xl font-bold mt-1 ${profitMargin < 0 ? 'text-red-500' : 'text-emerald-500'}`}>
                 {profitMargin.toFixed(2)}%
               </p>
             </div>
             <div className="card">
-              <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase">Markup</p>
+              <div className="flex items-center gap-1 mb-1">
+                <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase">Markup</p>
+                <FiInfo className="text-xs cursor-help text-slate-400" title="Percentage added to your cost to set the price" />
+              </div>
               <p className={`text-2xl font-bold mt-1 ${markup < 0 ? 'text-red-500' : 'text-blue-500'}`}>
                 {markup.toFixed(2)}%
               </p>
@@ -176,7 +182,7 @@ const BasicProfitCalculator = () => {
 
           <div className="card bg-slate-100/50 dark:bg-slate-800/50 border-dashed">
             <div className="flex justify-between items-center text-sm">
-              <span className="text-slate-500 font-medium">Total COGS (Product + Shipping)</span>
+              <span className="text-slate-500 font-medium">Total Cost (Product + Shipping)</span>
               <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(totalCost)}</span>
             </div>
           </div>

@@ -61,11 +61,11 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
       <Helmet>
-        <title>ProfitPilot – Real Profit Calculator for Resellers & Freelancers</title>
-        <meta name="description" content="Calculate true profit after eBay, Amazon, Etsy fees. Free multi-platform profit margin tool for resellers and small businesses." />
+        <title>ProfitPilot – Simple Profit Calculator for Sellers</title>
+        <meta name="description" content="Calculate your actual profit after platform fees. Free profit calculator for sellers, freelancers, and small businesses." />
         <meta name="keywords" content="profit margin calculator, eBay fee calculator, Amazon profit calculator, reseller tools, business health dashboard" />
-        <meta property="og:title" content="ProfitPilot – Smart Pricing Strategy Tool" />
-        <meta property="og:description" content="Stop guessing your profits. Calculate platform fees and margins instantly." />
+        <meta property="og:title" content="ProfitPilot – Simple Profit Calculator" />
+        <meta property="og:description" content="Calculate your actual profit after fees. Simple, fast, and free." />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
@@ -146,7 +146,7 @@ function App() {
             <div className="text-center md:text-left">
               <h4 className="font-bold text-slate-900 dark:text-white">Cookies & Privacy</h4>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                We use localStorage to save your inputs and basic analytics to improve the tool. No personal data is stored without your consent.
+                We save your inputs locally and use basic analytics to improve the tool. No personal data is stored without your consent.
               </p>
             </div>
             <div className="flex gap-3 w-full md:w-auto">
