@@ -32,10 +32,9 @@ ProfitPilot is a comprehensive, production-ready financial toolkit for resellers
 ## ⚙️ Setup & Deployment
 
 ### 1. Installation
-Because this project uses React 19, use the `--legacy-peer-deps` flag to handle dependency conflicts with older libraries:
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
 ### 2. Configuration
@@ -60,7 +59,7 @@ npm run build
 ```
 
 ### 5. Deployment (Vercel)
-The project includes a `vercel.json` for optimized routing, security headers (CSP, Frame Options), and clean URLs. Simply push to GitHub and import into Vercel.
+Requires **Node.js 20+** (set automatically via `engines` in `package.json`). The project includes a `vercel.json` for SPA routing and security headers. Push to GitHub and import into Vercel; no custom install flags are needed.
 
 ## 📊 Maintenance & Updates
 
