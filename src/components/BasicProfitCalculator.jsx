@@ -56,7 +56,7 @@ const BasicProfitCalculator = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
-        <button
+          <button
           type="button"
           onClick={() => {
             trackEvent('pdf_download_attempt', { tab: 'basic' });
@@ -65,7 +65,7 @@ const BasicProfitCalculator = () => {
           className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold rounded-xl hover:opacity-90 transition-all shadow-lg active:scale-95"
         >
           <FiDownload className="text-lg" />
-          Download Report
+          Download report
         </button>
       </div>
 
@@ -75,7 +75,7 @@ const BasicProfitCalculator = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <FiDollarSign className="text-blue-600" />
-              Input Details
+              Product & Pricing Inputs
             </h2>
             <button
               onClick={resetDefaults}
@@ -174,9 +174,9 @@ const BasicProfitCalculator = () => {
             </div>
           </div>
 
-          <div className="card bg-slate-100/50 dark:bg-slate-800/50 border-dashed">
+            <div className="card bg-slate-100/50 dark:bg-slate-800/50 border-dashed">
             <div className="flex justify-between items-center text-sm">
-              <span className="text-slate-500 font-medium">Total COGS (Product + Shipping)</span>
+              <span className="text-slate-500 font-medium">Total Cost of Goods Sold (COGS)</span>
               <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(totalCost)}</span>
             </div>
           </div>

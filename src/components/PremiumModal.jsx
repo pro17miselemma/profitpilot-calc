@@ -17,6 +17,21 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
 
+  const sendEmailToSheet = async (emailToSend) => {
+    const url = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK;
+    if (!url) return;
+
+    try {
+      await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailToSend, tab: activeTab, timestamp: new Date().toISOString() }),
+      });
+    } catch (err) {
+      console.warn('Google Sheets webhook failed', err);
+    }
+  };
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
@@ -39,6 +54,9 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
     try {
       localStorage.setItem('profitPilotEmail', trimmed);
       console.log(`[Mock API] Subscribing email: ${trimmed}`);
+
+      // Send the email to the configured Google Sheets webhook (optional)
+      await sendEmailToSheet(trimmed);
 
       await new Promise((resolve) => setTimeout(resolve, 800));
 
@@ -88,7 +106,7 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
         <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FiDownload className="text-blue-600" />
-            Download PDF Report
+            Download report
           </h3>
           <button
             type="button"
@@ -103,11 +121,11 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
         <div className="p-8">
           {!isSuccess ? (
             <div className="space-y-6">
-              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
-                <p className="text-sm text-blue-700 dark:text-blue-300 leading-relaxed text-center">
-                  Enter your email to get a free PDF report of your calculations.
-                </p>
-              </div>
+                  <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
+                    <p className="text-sm text-blue-700 dark:text-blue-300 leading-relaxed text-center">
+                      Enter your email to receive a professional PDF summary of your calculations.
+                    </p>
+                  </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
@@ -137,12 +155,12 @@ const PremiumModal = ({ isOpen, onClose, activeTab, data }) => {
                   {isSubmitting ? (
                     <>
                       <FiLoader className="animate-spin text-xl" />
-                      Creating PDF…
+                      Creating report…
                     </>
                   ) : (
                     <>
                       <FiDownload className="text-xl" />
-                      Download PDF Report
+                      Download report
                     </>
                   )}
                 </button>

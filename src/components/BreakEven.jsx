@@ -79,7 +79,7 @@ const BreakEven = () => {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex justify-end">
-        <button
+          <button
           type="button"
           onClick={() => {
             trackEvent('pdf_download_attempt', { tab: 'break-even' });
@@ -88,7 +88,7 @@ const BreakEven = () => {
           className="flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold rounded-xl hover:opacity-90 transition-opacity shadow-lg"
         >
           <FiDownload />
-          Download Report
+          Download report
         </button>
       </div>
 
@@ -97,7 +97,7 @@ const BreakEven = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <FiTarget className="text-orange-500" />
-              Analysis Inputs
+              Break-Even Inputs
             </h2>
             <button
               type="button"
