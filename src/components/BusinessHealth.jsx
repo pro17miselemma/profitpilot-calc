@@ -82,7 +82,7 @@ const BusinessHealth = () => {
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FiActivity className="text-emerald-500" />
-            Enter Your Numbers
+            Income & Expense Profile
           </h2>
           <button
             onClick={resetDefaults}
@@ -96,7 +96,7 @@ const BusinessHealth = () => {
           <div className="space-y-2">
             <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
               Hourly Rate
-              <FiInfo className="text-xs cursor-help" title="What you charge clients per hour before expenses" />
+              <FiInfo className="text-xs cursor-help" title="Your standard billable rate" />
             </label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
@@ -111,10 +111,7 @@ const BusinessHealth = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
-              Hours / Week
-              <FiInfo className="text-xs cursor-help" title="How many hours you work each week on average" />
-            </label>
+            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Hours / Week</label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium"><FiClock /></span>
               <input
@@ -128,10 +125,7 @@ const BusinessHealth = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
-              Monthly Expenses
-              <FiInfo className="text-xs cursor-help" title="Business costs like software, tools, insurance, and other monthly expenses" />
-            </label>
+            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Monthly Expenses</label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
               <input
@@ -145,10 +139,7 @@ const BusinessHealth = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1">
-              Tax Rate (%)
-              <FiInfo className="text-xs cursor-help" title="Estimated tax rate (check with a tax professional for your actual rate)" />
-            </label>
+            <label className="text-sm font-semibold text-slate-600 dark:text-slate-400">Tax Rate (%)</label>
             <div className="relative">
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">%</span>
               <input
@@ -171,32 +162,32 @@ const BusinessHealth = () => {
             <span className="text-xs font-black uppercase tracking-widest">Gross Income</span>
           </div>
           <p className="text-3xl font-black">{formatCurrency(grossMonthlyIncome)}</p>
-          <p className="text-slate-500 text-xs mt-1 italic">Before taxes and expenses</p>
+          <p className="text-slate-500 text-xs mt-1 italic">Monthly average</p>
         </div>
 
         <div className="card border-l-4 border-l-red-500">
           <div className="flex items-center gap-3 text-red-500 mb-2">
             <FiDollarSign className="text-xl" />
-            <span className="text-xs font-black uppercase tracking-widest">Estimated Tax</span>
+            <span className="text-xs font-black uppercase tracking-widest">Tax Liability</span>
           </div>
           <p className="text-3xl font-black">{formatCurrency(taxLiability)}</p>
-          <p className="text-slate-500 text-xs mt-1 italic">Based on {tax}% rate</p>
+          <p className="text-slate-500 text-xs mt-1 italic">{tax}% estimated rate</p>
         </div>
 
         <div className="card border-l-4 border-l-emerald-500 bg-emerald-500/5">
           <div className="flex items-center gap-3 text-emerald-500 mb-2">
             <FiActivity className="text-xl" />
-            <span className="text-xs font-black uppercase tracking-widest">Take Home Pay</span>
+            <span className="text-xs font-black uppercase tracking-widest">Take Home</span>
           </div>
           <p className="text-3xl font-black text-emerald-600 dark:text-emerald-400">{formatCurrency(netMonthlyProfit)}</p>
-          <p className="text-slate-500 text-xs mt-1 italic">Money you actually keep</p>
+          <p className="text-slate-500 text-xs mt-1 italic">After expenses & tax</p>
         </div>
 
         <div className="card md:col-span-2 lg:col-span-3 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-900 text-white border-none shadow-blue-500/10">
           <div>
             <h3 className="text-lg font-bold">True Hourly Rate</h3>
             <p className="text-slate-400 text-sm max-w-md mt-1">
-              What you actually earn per hour after all business costs and taxes
+              This is what you're actually earning per hour after all business costs and taxes are accounted for.
             </p>
           </div>
           <div className="text-right">
