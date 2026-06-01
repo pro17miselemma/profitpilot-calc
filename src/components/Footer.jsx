@@ -124,6 +124,12 @@ const Footer = () => {
           </div>
         </div>
 
+        <div className="mt-6">
+          <div className="p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-100 dark:border-yellow-800 text-xs text-yellow-800 dark:text-yellow-200">
+            <strong className="font-bold">Note:</strong> Many links and buttons in this footer are placeholders and will be updated soon. These updates do not affect any part of the calculators.
+          </div>
+        </div>
+
         <div className="pt-10 border-t border-slate-100 dark:border-slate-900">
           <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
             <p className="text-xs text-slate-400 text-center lg:text-left max-w-3xl leading-relaxed">
