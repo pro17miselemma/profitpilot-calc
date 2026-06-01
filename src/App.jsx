@@ -73,16 +73,6 @@ function App() {
       <Header onDarkModeToggle={() => setIsDarkMode(!isDarkMode)} isDarkMode={isDarkMode} />
 
       <main className="flex-grow container mx-auto px-4 py-6 md:py-10 max-w-6xl">
-        {/* AdSense Top Placeholder */}
-        <div className="mb-8 flex justify-center">
-          <div
-            id="adsense-container"
-            className="min-h-[250px] md:min-h-[90px] w-full max-w-[728px] bg-slate-200/50 dark:bg-slate-800/50 rounded-lg flex items-center justify-center border border-dashed border-slate-300 dark:border-slate-700"
-          >
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Advertisement</span>
-            {/* AdSense code will be inserted here */}
-          </div>
-        </div>
 
         {/* Navigation Tabs */}
         <div className="mb-8 sticky top-[80px] z-40">
@@ -114,12 +104,6 @@ function App() {
           </Suspense>
         </div>
 
-        {/* AdSense Bottom Placeholder (Mobile) */}
-        <div className="mt-12 md:hidden flex justify-center">
-          <div className="min-h-[250px] w-full max-w-[300px] bg-slate-200/50 dark:bg-slate-800/50 rounded-lg flex items-center justify-center border border-dashed border-slate-300 dark:border-slate-700">
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Advertisement</span>
-          </div>
-        </div>
       </main>
 
       <Footer />
