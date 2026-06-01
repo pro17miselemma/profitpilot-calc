@@ -31,7 +31,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2 lg:col-span-1">
             <p className="text-xl font-black text-slate-900 dark:text-white">
-              ProfitPilot <span className="text-blue-600">v2.1</span>
+              ProfitPilot <span className="text-blue-600">v1.0</span>
             </p>
             <p className="text-sm text-slate-500 mt-4 leading-relaxed">
               Simple pricing calculators for sellers, freelancers, and small businesses.
