@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FiGithub, FiTwitter, FiGlobe, FiSend, FiExternalLink } from 'react-icons/fi';
 import { trackEvent } from '../utils/analytics';
 import LegalModal from './LegalModal';
@@ -147,7 +148,25 @@ const Footer = () => {
               Fee data as of January 2026. Platform fees may change. Always check with the platform directly. This tool provides estimates only.
             </p>
 
-            <div className="flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <div className="flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-400 flex-wrap justify-center lg:justify-start">
+              <Link
+                to="/about"
+                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                to="/contact"
+                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                Contact
+              </Link>
+              <Link
+                to="/privacy"
+                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                Privacy Policy
+              </Link>
               <a
                 href="/terms"
                 onClick={(e) => {
@@ -156,17 +175,7 @@ const Footer = () => {
                 }}
                 className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
               >
-                Terms of Service
-              </a>
-              <a
-                href="/privacy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  openLegal('privacy');
-                }}
-                className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
-              >
-                Privacy Policy
+                Terms
               </a>
             </div>
           </div>

@@ -1,8 +1,12 @@
 import { useState, useEffect, Suspense, lazy } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { FiDollarSign, FiRepeat, FiActivity, FiTarget, FiCoffee } from 'react-icons/fi';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import { trackEvent, enableAnalytics } from './utils/analytics';
 import { loadStoredString } from './utils/storage';
 import { applyTheme, getInitialDarkMode, persistTheme } from './utils/theme';
@@ -73,37 +77,45 @@ function App() {
       <Header onDarkModeToggle={() => setIsDarkMode(!isDarkMode)} isDarkMode={isDarkMode} />
 
       <main className="flex-grow container mx-auto px-4 py-6 md:py-10 max-w-6xl">
+        <Routes>
+          <Route path="/" element={
+            <>
+              {/* Navigation Tabs */}
+              <div className="mb-8 sticky top-[80px] z-40">
+                <nav className="glass p-1.5 rounded-2xl flex overflow-x-auto no-scrollbar scroll-smooth gap-1">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap flex-1 justify-center ${
+                        activeTab === tab.id
+                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
+                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50'
+                      }`}
+                    >
+                      {tab.icon}
+                      {tab.label}
+                    </button>
+                  ))}
+                </nav>
+              </div>
 
-        {/* Navigation Tabs */}
-        <div className="mb-8 sticky top-[80px] z-40">
-          <nav className="glass p-1.5 rounded-2xl flex overflow-x-auto no-scrollbar scroll-smooth gap-1">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap flex-1 justify-center ${
-                  activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        {/* Content Area */}
-        <div className="relative min-h-[500px]">
-          <Suspense fallback={<SkeletonLoader />}>
-            {activeTab === 'basic' && <BasicProfitCalculator />}
-            {activeTab === 'platform' && <PlatformCompare />}
-            {activeTab === 'business' && <BusinessHealth />}
-            {activeTab === 'break-even' && <BreakEven />}
-          </Suspense>
-        </div>
-
+              {/* Content Area */}
+              <div className="relative min-h-[500px]">
+                <Suspense fallback={<SkeletonLoader />}>
+                  {activeTab === 'basic' && <BasicProfitCalculator />}
+                  {activeTab === 'platform' && <PlatformCompare />}
+                  {activeTab === 'business' && <BusinessHealth />}
+                  {activeTab === 'break-even' && <BreakEven />}
+                </Suspense>
+              </div>
+            </>
+          } />
+          
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+        </Routes>
       </main>
 
       <Footer />
